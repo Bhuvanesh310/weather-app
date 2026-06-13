@@ -33,11 +33,16 @@ function App() {
 
       <div className="search-box">
         <input
-          type="text"
-          placeholder="Enter city"
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-        />
+  type="text"
+  placeholder="Enter city"
+  value={city}
+  onChange={(e) => setCity(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter") {
+      getWeather();
+    }
+  }}
+/>
 
         <button onClick={getWeather}>Search</button>
       </div>
